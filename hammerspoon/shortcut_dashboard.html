@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controller Shortcuts</title>
+<style>
+:root {
+  color-scheme: dark;
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ink: #f8f8f8;
+  --muted: #a7adb6;
+  --paper: #0e0f12;
+  --surface: #1a1c20;
+  --raised: #24272c;
+  --line: #363a41;
+  --red: #e53935;
+  --red-light: #ff999b;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1240px; margin: auto; padding: 24px; }
+h1 { font-size: 26px; line-height: 1.15; margin: 0; }
+h1 span { color: var(--red-light); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.brand-mark { width: 44px; height: 44px; flex: none; }
+h2 { font-size: 18px; margin: 0 0 5px; }
+p { color: var(--muted); margin: 0; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.profile-control { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+.profile-control label { margin: 0; }
+#active-profile { grid-column: 2; min-height: 18px; font-size: 12px; }
+button, input, select { font: inherit; color: inherit; border-radius: 8px; border: 1px solid var(--line); background: var(--raised); padding: 8px 12px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--red-light); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid #f3c16c; outline-offset: 2px; }
+button:disabled, input:disabled, select:disabled { opacity: .55; cursor: default; }
+.primary { background: #be292d; color: white; border-color: var(--red); font-weight: 650; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 18px; align-items: start; margin-top: 16px; }
+section { min-width: 0; border-top: 1px solid var(--line); padding: 16px 0; }
+section + section { background: var(--surface); border-top: 2px solid var(--red); padding: 16px; }
+.heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 5px; align-items: baseline; }
+#connection { font: 11px/1.5 ui-monospace, monospace; color: var(--muted); }
+#connection[data-connected="true"] { color: #8be1af; }
+#controls { margin-top: 17px; }
+#controls button { min-height: 75px; text-align: left; font-weight: 650; overflow-wrap: anywhere; padding: 10px; }
+#controls button[aria-pressed="true"] { background: #381e22; border-color: var(--red-light); }
+#banks { grid-column: 1 / -1; display: flex; gap: 8px; margin: 5px 0; }
+#banks button { min-height: auto; }
+label { display: block; font-weight: 600; margin: 16px 0 7px; }
+input, select { min-width: 0; width: 100%; background: #111318; }
+input { font-family: ui-monospace, monospace; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+#status { min-height: 24px; margin-top: 14px; color: var(--red-light); }
+.help { font-size: 13px; margin-top: 9px; }
+.preset-note { border-bottom: 1px solid var(--line); padding: 8px 0 12px; margin-bottom: 12px; }
+.preset-note strong { display: block; margin-bottom: 4px; }
+.preset-note p { font-size: 13px; }
+#preset-shortcut { margin-top: 6px; font: 12px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
+@media(max-width: 690px) { main { padding: 20px; } .layout { grid-template-columns: 1fr; } }
+#banks { margin-bottom: 10px; }
+.hardware { display: grid; gap: 8px; padding: 10px; border-radius: 8px; }
+.hardware.mpk { background: #d2d0c8; color: #161719; grid-template-columns: 1fr 1fr; }
+.hardware.ack { background: #191a1d; border: 1px solid #42444a; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.pad-grid, .knob-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+#controls .hardware button { min-width: 0; min-height: 0; padding: 3px; color: #fafafa; font-size: 11px; text-align: center; background: #27282c; }
+#controls .hardware button[aria-pressed="true"] { background: #70292e; border-color: #ff9398; }
+.pad-grid button { aspect-ratio: 1; }
+.rotary { min-width: 0; display: grid; align-content: center; justify-items: stretch; }
+.rotary-face { margin: 0 auto; width: 64%; max-width: 34px; aspect-ratio: 1; border-radius: 50%; background: linear-gradient(135deg,#4c4d52,#17181b); border: 2px solid #5c5e62; position: relative; }
+.rotary-face::after { content: ""; position: absolute; background: #e2e1dc; width: 2px; height: 36%; left: 47%; top: 8%; transform: rotate(24deg); transform-origin: bottom; }
+.rotary-label { text-align: center; font: 600 10px/1.4 ui-monospace,monospace; }
+.directions { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.keybed { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(15, 1fr); gap: 2px; position: relative; aspect-ratio: 6 / 1; }
+.piano-key { background: #26272b; border-radius: 2px 2px 4px 4px; }
+.raised-key { position: absolute; width: 4%; height: 62%; background: #efeee7; border-radius: 0 0 3px 3px; transform: translateX(-50%); box-shadow: 1px 2px 2px #0008; }
+.ack .rotary { grid-area: 1 / 1 / 3 / 2; }
+.ack .wide { grid-column: span 2; }
+.ack .tall { grid-row: span 2; }
+.ack .bottom-start { grid-column: 2; }
+.ack { grid-auto-rows: minmax(44px, auto); }
+.test-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.test-bank { display: grid; gap: 6px; margin-bottom: 10px; }
+.test-bank h3 { margin: 0; font-size: 13px; }
+.test-bank .pad-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.test-bank .pad-grid button { aspect-ratio: auto; min-height: 36px; }
+#controls .hardware button.input-seen, #controls .rotary-face.input-seen { border-color: #70be89; }
+#test-input[aria-pressed="true"] { border-color: #8be1af; color: #8be1af; }
+#input-readout { min-width: 0; overflow-wrap: anywhere; font: 12px/1.5 ui-monospace, monospace; }
+#midi-readout, #last-pad-bank { margin-top: 4px; font-size: 12px; overflow-wrap: anywhere; }
+#controls .hardware button.input-active, .rotary-face.input-active {
+  outline: 2px solid #a1f4bf;
+  outline-offset: -2px;
+  animation: input-flash .38s ease-out;
+}
+@keyframes input-flash {
+  from { background: #258454; box-shadow: 0 0 12px #5bde91; }
+  to { box-shadow: 0 0 0 transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .input-active { animation: none !important; } }
+@media(max-width: 430px) { .hardware.mpk { gap: 4px; padding: 5px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="46" height="46" rx="8" fill="#1a1c20" stroke="#474951" stroke-width="2"/>
+        <path d="M9 35h30" stroke="#474951" stroke-width="2" stroke-linecap="round"/>
+        <g fill="#ff7479">
+          <rect x="9" y="13" width="7" height="7" rx="1.5"/>
+          <rect x="18" y="13" width="7" height="7" rx="1.5"/>
+          <rect x="9" y="22" width="7" height="7" rx="1.5"/>
+          <rect x="18" y="22" width="7" height="7" rx="1.5" opacity=".55"/>
+        </g>
+        <circle cx="34" cy="21" r="6" fill="none" stroke="#f8f8f8" stroke-width="2"/>
+        <path d="m34 21 2.5-3" stroke="#f8f8f8" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h1>MPK <span>Workstation</span></h1>
+    </div>
+    <div class="profile-control">
+    <label for="profile">Profile</label>
+    <select id="profile" disabled>
+      <option value="auto">Auto (frontmost app)</option>
+      <option value="developer">Developer</option>
+      <option value="audio">Audio Engineer</option>
+      <option value="casual">Casual User</option>
+    </select>
+    <p id="active-profile" role="status"></p>
+    </div>
+  </header>
+  <div class="layout">
+    <section aria-labelledby="device">
+      <div class="heading"><h2 id="device">Akai MPK mini</h2><span id="connection"></span></div>
+      <p id="hint"></p>
+      <div class="test-toolbar">
+        <button id="test-input" type="button" aria-pressed="false" disabled>Test inputs</button>
+        <p id="input-readout"></p>
+      </div>
+      <p id="midi-readout"></p>
+      <p id="last-pad-bank"></p>
+      <div id="controls"></div>
+    </section>
+    <section aria-labelledby="selected">
+      <h2 id="selected"></h2>
+      <div id="preset-note" class="preset-note" hidden>
+        <strong id="preset-label"></strong>
+        <p id="preset-description"></p>
+        <p id="preset-shortcut"></p>
+      </div>
+      <form>
+        <label for="shortcut">Send keyboard shortcut</label>
+        <input id="shortcut" autocomplete="off" spellcheck="false" placeholder="cmd+shift+p" aria-describedby="format">
+        <p class="help" id="format">Use cmd, shift, alt, or ctrl with a key. Separate them with +.</p>
+        <div class="actions"><button class="primary" type="submit">Save shortcut</button><button id="clear" type="button">Clear mapping</button><button id="reset" type="button">Restore default</button></div>
+      </form>
+      <p id="status" role="status"></p>
+    </section>
+  </div>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const bridge = window.webkit?.messageHandlers?.shortcuts;
+const send = (action, extra = {}) => {
+  if (bridge) bridge.postMessage({action, ...extra});
+};
+const controls = byId('controls');
+const shortcut = byId('shortcut');
+let state = {bindings: {}, connected: null};
+let bank = 'A';
+let selected = 'mpk:A:PAD_1';
+const seenInputs = new Set();
+
+function nameFor(id) {
+  if (id.includes('PAD_')) return 'Pad ' + id.slice(-1);
+  const [, knob, direction] = id.split(':');
+  return knob + (direction === 'cw' ? ' clockwise' : ' counterclockwise');
+}
+
+function testName(id) {
+  const pad = id.match(/^mpk:([AB]):PAD_/);
+  if (pad) return 'Bank ' + pad[1] + ' ' + nameFor(id);
+  const knob = id.match(/^mpk:(K[1-8])$/);
+  return knob ? knob[1] : nameFor(id);
+}
+
+function updateTestPrompt() {
+  byId('input-readout').textContent = state.testing ? 'Waiting for input' : '';
+}
+
+function bindingFor(id, bindings = state.bindings) {
+  const base = id.match(/^(mpk:K[1-8]):cc?w$/)?.[1];
+  return bindings[id] || (base && bindings[base]) || {};
+}
+
+function addControl(id, parent, label = nameFor(id)) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = label;
+  button.dataset.controlId = id;
+  button.classList.toggle('input-seen', state.testing && seenInputs.has(id));
+  const description = bindingFor(id).label || bindingFor(id).output || 'Unassigned';
+  button.title = nameFor(id) + ' · ' + description;
+  button.setAttribute('aria-label', button.title);
+  button.setAttribute('aria-pressed', String(selected === id));
+  button.onclick = () => { select(id); };
+  (parent || controls).append(button);
+  return button;
+}
+
+function addRotary(parent, label, left, right) {
+  const dial = document.createElement('div');
+  dial.className = 'rotary';
+  const face = document.createElement('span');
+  face.className = 'rotary-face';
+  face.dataset.controlId = left.replace(/:ccw$/, '');
+  face.classList.toggle('input-seen', state.testing && seenInputs.has(face.dataset.controlId));
+  face.setAttribute('aria-hidden', 'true');
+  const name = document.createElement('span');
+  name.className = 'rotary-label';
+  name.textContent = label;
+  const directions = document.createElement('div');
+  directions.className = 'directions';
+  addControl(left, directions, '↶');
+  addControl(right, directions, '↷');
+  dial.append(face, name, directions);
+  parent.append(dial);
+}
+
+function renderControls() {
+  controls.replaceChildren();
+  byId('connection').textContent = state.connected === null
+    ? (bridge ? 'Checking MIDI…' : 'MIDI status unavailable')
+    : state.connected ? 'MIDI connected' : 'MIDI disconnected';
+  byId('connection').dataset.connected = String(state.connected === true);
+  byId('hint').textContent = state.profile === 'audio' ? 'MPK shortcuts paused for Logic Pro.' : '';
+  if (state.testing) {
+    const hardware = document.createElement('div');
+    hardware.className = 'hardware';
+    for (const option of ['A', 'B']) {
+      const group = document.createElement('div');
+      group.className = 'test-bank';
+      const title = document.createElement('h3');
+      title.textContent = 'Bank ' + option;
+      const pads = document.createElement('div');
+      pads.className = 'pad-grid';
+      for (const i of [5, 6, 7, 8, 1, 2, 3, 4]) {
+        addControl('mpk:' + option + ':PAD_' + i, pads, 'PAD ' + i);
+      }
+      group.append(title, pads);
+      hardware.append(group);
+    }
+    const knobs = document.createElement('div');
+    knobs.className = 'knob-grid';
+    for (let i = 1; i <= 8; i++) {
+      addRotary(knobs, 'K' + i, 'mpk:K' + i + ':ccw', 'mpk:K' + i + ':cw');
+    }
+    hardware.append(knobs);
+    controls.append(hardware);
+    return;
+  }
+  const banks = document.createElement('div');
+  banks.id = 'banks';
+  for (const option of ['A', 'B']) {
+    const button = document.createElement('button');
+    button.textContent = 'Bank ' + option;
+    button.setAttribute('aria-pressed', String(bank === option));
+    button.onclick = () => { bank = option; select('mpk:' + bank + ':PAD_1'); };
+    banks.append(button);
+  }
+  controls.append(banks);
+  const hardware = document.createElement('div');
+  hardware.className = 'hardware mpk';
+  const pads = document.createElement('div');
+  pads.className = 'pad-grid';
+  for (const i of [5, 6, 7, 8, 1, 2, 3, 4]) addControl('mpk:' + bank + ':PAD_' + i, pads, 'PAD ' + i);
+  const knobs = document.createElement('div');
+  knobs.className = 'knob-grid';
+  for (let i = 1; i <= 8; i++) {
+    addRotary(knobs, 'K' + i, 'mpk:K' + i + ':ccw', 'mpk:K' + i + ':cw');
+  }
+  const keys = document.createElement('div');
+  keys.className = 'keybed';
+  keys.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 15; i++) {
+    const key = document.createElement('span');
+    key.className = 'piano-key';
+    keys.append(key);
+  }
+  for (const i of [1, 2, 4, 5, 6, 8, 9, 11, 12, 13]) {
+    const key = document.createElement('span');
+    key.className = 'raised-key';
+    key.style.left = (i / 15 * 100) + '%';
+    keys.append(key);
+  }
+  hardware.append(pads, knobs, keys);
+  controls.append(hardware);
+}
+
+function renderEditor(resetInput) {
+  const binding = bindingFor(selected);
+  const preset = state.presets?.[selected];
+  byId('preset-note').hidden = !preset;
+  if (preset) {
+    const app = {vscode: 'VS Code', browser: 'Safari or Chrome', notes: 'Notes', spotify: 'Spotify'}[preset.scope];
+    byId('preset-label').textContent = preset.label;
+    byId('preset-description').textContent = preset.description;
+    byId('preset-shortcut').textContent = 'Template · ' + preset.shortcut + (app ? ' · ' + app : '');
+  }
+  byId('selected').textContent = selected.includes('PAD_')
+    ? 'Bank ' + bank + ' · ' + nameFor(selected) : nameFor(selected);
+  for (const control of document.querySelectorAll('form input, form button')) {
+    control.disabled = !bridge || (state.profile === 'audio');
+  }
+  if (resetInput) shortcut.value = binding.output || '';
+}
+
+function select(id) {
+  const padBank = id.match(/^mpk:([AB]):PAD_/)?.[1];
+  if (padBank) bank = padBank;
+  selected = id;
+  updateTestPrompt();
+  byId('status').textContent = bridge ? '' : 'Open Shortcuts → Controller Dashboard in the macOS menu bar.';
+  renderControls();
+  renderEditor(true);
+}
+
+window.updateDashboard = incoming => {
+  const testChanged = state.testing !== incoming.testing;
+  const profileChanged = incoming.profile !== state.profile;
+  const previous = bindingFor(selected).output || '';
+  incoming.bindings ||= {};
+  state = incoming;
+  byId('test-input').disabled = false;
+  byId('test-input').setAttribute('aria-pressed', String(state.testing));
+  byId('test-input').textContent = state.testing ? 'Stop test' : 'Test inputs';
+  if (testChanged) {
+    seenInputs.clear();
+    updateTestPrompt();
+    byId('midi-readout').textContent = '';
+    byId('last-pad-bank').textContent = '';
+  }
+  byId('profile').disabled = false;
+  byId('profile').value = state.selection;
+  const names = {developer: 'Developer', audio: 'Audio Engineer', casual: 'Casual User'};
+  byId('active-profile').textContent = state.selection === 'auto' ? 'Active · ' + names[state.profile] : '';
+  byId('status').textContent = state.message;
+  renderControls();
+  renderEditor(profileChanged || previous !== (bindingFor(selected).output || '')
+    || state.message === 'Mapping cleared.' || state.message === 'Default restored.');
+};
+
+const flashTimers = new WeakMap();
+window.previewRawMidi = ({detail, matched}) => {
+  if (state.testing) byId('midi-readout').textContent = 'MIDI · ' + detail + (matched ? '' : ' · No mapping');
+};
+
+window.previewControllerInput = ({id, detail}) => {
+  if (!state.testing) return;
+  const readout = byId('input-readout');
+  if (!id) {
+    readout.textContent = detail;
+    return;
+  }
+  const controlIds = [id, id.replace(/:(?:ccw|cw)$/, '')];
+  const padBank = id.match(/^mpk:([AB]):PAD_/)?.[1];
+  if (padBank) byId('last-pad-bank').textContent = 'Last pad bank · ' + padBank;
+  for (const controlId of controlIds) seenInputs.add(controlId);
+  for (const control of controls.querySelectorAll('[data-control-id]')) {
+    if (!controlIds.includes(control.dataset.controlId)) continue;
+    clearTimeout(flashTimers.get(control));
+    control.classList.add('input-active', 'input-seen');
+    flashTimers.set(control, setTimeout(() => control.classList.remove('input-active'), 400));
+  }
+  readout.textContent = testName(id) + ' detected · ' + detail;
+};
+
+byId('test-input').onclick = () => send('test', {enabled: !state.testing});
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && state.testing) send('test', {enabled: false});
+});
+byId('profile').onchange = event => send('profile', {selection: event.target.value});
+byId('clear').onclick = () => send('clear', {id: selected});
+byId('reset').onclick = () => send('reset', {id: selected});
+document.querySelector('form').onsubmit = e => {
+  e.preventDefault();
+  send('save', {id: selected, output: shortcut.value});
+};
+select(selected);
+if (bridge) {
+  send('ready');
+} else {
+  document.querySelectorAll('form input, form button').forEach(control => {
+    control.disabled = true;
+  });
+}
+</script>
+</body>
+</html>

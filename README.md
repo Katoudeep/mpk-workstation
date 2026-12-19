@@ -1,5 +1,35 @@
 # MPK Workstation
 
+## Open From the Dock
+
+Click **MPK Workstation** in the Dock or open `~/Applications/MPK Workstation.app`
+in Finder. The launcher opens the controller dashboard in Hammerspoon. After
+installing or updating the Hammerspoon modules, choose **Reload Config** once
+to register the launcher. **Shortcuts → Controller Dashboard** in the menu bar
+opens the same window.
+
+For a fresh installation on this workstation, run
+`sh scripts/install-launchers.sh` from the repository root. It expects the
+sibling `cover-tools` checkout with its virtual environment installed and
+creates both launcher apps in `~/Applications`. Drag either app into the Dock
+to pin it. The launchers use the logos from their dashboards.
+
+## Controller Dashboard
+
+In Auto, Casual is the default for everyday apps. Bank A opens ChatGPT, Spotify, the browser, Notes, and YouTube, then offers play/pause and track controls. Bank B covers browser navigation, Notes, Spotify search, and mute. K1 adjusts system volume, K2 pages up and down, and K3 changes browser tabs. K4–K8 are available for custom mappings.
+
+Knobs accept any starting MIDI value from 0–127. The first reading establishes a baseline, and subsequent changes trigger the assigned turn direction. Saved overrides take precedence over the Casual template. Use **Restore default** on an individual control to adopt its new assignment.
+
+Each profile includes starter shortcuts. Select a control and use **Save shortcut** to override it, **Clear mapping** to disable it, or **Restore default** to bring back the template value. Built-in VS Code shortcuts check the frontmost app before dispatch.
+
+The **Profile** menu supports automatic switching and manual overrides. In **Auto**, Logic Pro selects Audio Engineer, VS Code and Terminal/iTerm2 select Developer, and other apps select Casual User. The dashboard edits the active profile and opening it keeps the last active app's profile. Previous assignments appear in Developer. Audio Engineer pauses MPK shortcut dispatch so Logic can handle the controller directly.
+
+Run `scripts/setup-hammerspoon.sh` from the repository root after adding the dashboard, then choose **Reload Config** in Hammerspoon. Open **Shortcuts → Controller Dashboard** from the macOS menu bar.
+
+- **Akai MPK mini:** Choose Bank A or B and select a pad, or select a clockwise or counterclockwise slot for K1–K8. Enter a shortcut such as `cmd+shift+p` and select **Save shortcut**. Knobs repeat at a limited rate as their MIDI value changes. The first value after connecting establishes direction for the next value. Existing knob shortcuts apply to both directions until you change or clear a direction.
+
+Mappings are saved in Hammerspoon settings and send shortcuts to the focused app. Use **Clear mapping** to remove an assignment. Hammerspoon needs macOS Accessibility access to send shortcuts.
+
 MPK Workstation is a macOS automation framework centered on the Akai MPK Mini MK3. The controller is treated as a pad-and-knob control surface; piano keys and performance controls are not part of the automation surface.
 
 ## Prerequisites

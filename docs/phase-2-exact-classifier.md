@@ -12,14 +12,14 @@ Bank A pads use `noteOn`:
 
 | Pad | Note |
 | --- | --- |
-| PAD_1 | 48 |
-| PAD_2 | 49 |
-| PAD_3 | 50 |
-| PAD_4 | 51 |
-| PAD_5 | 44 |
-| PAD_6 | 45 |
-| PAD_7 | 46 |
-| PAD_8 | 47 |
+| PAD_1 | 44 |
+| PAD_2 | 45 |
+| PAD_3 | 46 |
+| PAD_4 | 47 |
+| PAD_5 | 48 |
+| PAD_6 | 49 |
+| PAD_7 | 50 |
+| PAD_8 | 51 |
 
 Bank B pads use `noteOff`:
 

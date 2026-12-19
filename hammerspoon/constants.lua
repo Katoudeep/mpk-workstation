@@ -37,14 +37,14 @@ constants.MPK_MINI = {
   -- Confirmed from live MPKmini2/Hammerspoon testing. Bank A and Bank B use
   -- different MIDI event types, so event type is part of the allowlist.
   BANK_A_PAD_NOTES = {
-    [48] = "PAD_1",
-    [49] = "PAD_2",
-    [50] = "PAD_3",
-    [51] = "PAD_4",
-    [44] = "PAD_5",
-    [45] = "PAD_6",
-    [46] = "PAD_7",
-    [47] = "PAD_8",
+    [44] = "PAD_1",
+    [45] = "PAD_2",
+    [46] = "PAD_3",
+    [47] = "PAD_4",
+    [48] = "PAD_5",
+    [49] = "PAD_6",
+    [50] = "PAD_7",
+    [51] = "PAD_8",
   },
   BANK_B_PAD_NOTES = {
     [32] = "PAD_1",

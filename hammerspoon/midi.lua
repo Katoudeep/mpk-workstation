@@ -113,7 +113,7 @@ local function logIgnoredEvent(config, event)
   end
 end
 
-local function handleMidiEvent(config, _, deviceName, commandType, _, metadata)
+local function handleMidiEvent(config, onAutomation, onObserved, deviceName, commandType, metadata)
   local event = normalizeEvent(deviceName, commandType, metadata or {})
 
   if config.logRawMidiEvents and config.rawMidiLogFile and event then
@@ -121,15 +121,17 @@ local function handleMidiEvent(config, _, deviceName, commandType, _, metadata)
   end
 
   local automationEvent = event and classifier.classify(config, event)
+  if onObserved then onObserved(commandType, metadata or {}, automationEvent) end
   if automationEvent then
     logAutomationEvent(config, automationEvent)
+    if onAutomation then onAutomation(automationEvent) end
     return
   end
 
   logIgnoredEvent(config, event)
 end
 
-function midi.start(config)
+function midi.start(config, onAutomation, onObserved)
   if not hs or not hs.midi then
     utils.log("hs.midi is unavailable; run this module inside Hammerspoon.")
     return false
@@ -161,8 +163,8 @@ function midi.start(config)
   state.deviceName = deviceName
   state.isVirtual = isVirtual
 
-  device:callback(function(object, callbackDeviceName, commandType, description, metadata)
-    handleMidiEvent(config, object, callbackDeviceName, commandType, description, metadata)
+  device:callback(function(_, callbackDeviceName, commandType, _, metadata)
+    handleMidiEvent(config, onAutomation, onObserved, callbackDeviceName, commandType, metadata)
   end)
 
   utils.log("Listening for classified pad and knob automation controls from " .. tostring(deviceName))
